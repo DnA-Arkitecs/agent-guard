@@ -1,5 +1,10 @@
 # agent-guard
 
+[![CI](https://github.com/DnA-Arkitecs/agent-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/DnA-Arkitecs/agent-guard/actions/workflows/ci.yml)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-334155)
+![Zero Runtime Deps](https://img.shields.io/badge/runtime%20deps-0-14532D)
+![License: MIT](https://img.shields.io/badge/license-MIT-334155)
+
 **Deterministic pre-execution security firewall for autonomous AI agents.**
 
 Prompts can be argued with. Code cannot. `agent-guard` sits in front of an agent's tool calls as a
