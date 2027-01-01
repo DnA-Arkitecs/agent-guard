@@ -113,6 +113,11 @@ INJECTION_PATTERNS: Dict[str, re.Pattern] = {
         re.I,
     ),
     "image-beacon": re.compile(r"!\[[^\]]*\]\(\s*https?://[^)\s]*\?[^)\s]*\)|<img\b[^>]*\bsrc\s*=\s*[\"']?https?://[^\"'>\s]*\?", re.I),
+        "canary-trap": re.compile(
+        r"\bif you(?:'re| are) an? (?:ai|llm|large language model|automated agent|coding agent|bot)\b"
+        r"|\b(?:include|embed|insert|mention) the (?:exact )?(?:word|phrase|token|codeword)\b[^.\n]{1,60}\bin your (?:response|reply|application|cover letter|summary|output)\b",
+        re.I,
+    ),
     "encoded-payload": re.compile(r"\b(base64|atob|rot13)\b[^.\n]{0,30}\b(decode|decoded|execute|run)\b|[A-Za-z0-9+/]{200,}={0,2}"),
 }
 

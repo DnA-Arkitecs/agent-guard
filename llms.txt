@@ -1,0 +1,41 @@
+# agent-guard (v1.2.0)
+
+> Deterministic pre-execution security firewall & MCP server for autonomous AI agents in pure Python (zero runtime dependencies, <0.5 ms p99 latency).
+
+## 1-Command Quickstart (No Clone Required)
+- Run red-team benchmark: `uvx --from git+https://github.com/DnA-Arkitecs/agent-guard agent-guard --benchmark`
+- Run MCP stdio server: `uvx --from git+https://github.com/DnA-Arkitecs/agent-guard agent-guard mcp`
+- Install via pip: `pip install git+https://github.com/DnA-Arkitecs/agent-guard.git`
+
+## MCP Server Configuration (.cursor/mcp.json or claude_desktop_config.json)
+```json
+{
+  "mcpServers": {
+    "agent-guard": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/DnA-Arkitecs/agent-guard", "agent-guard", "mcp"]
+    }
+  }
+}
+```
+
+## CLI Commands
+- `agent-guard --benchmark [--json]` — Replay 50 hostile calls across 6 attack classes + 40 benign ops Calls.
+- `agent-guard check --tool <TOOL> --input '<JSON>' [--policy policy.json] [--ingest untrusted.html]` — Exit 0 allow, 2 block.
+- `agent-guard scan <file|->` — Strip hidden HTML/CSS/zero-width Unicode and flag prompt-injection & canary traps.
+- `agent-guard sql "<SQL>" [--mode scoped_write|read_only|deny]` — Evaluate SQL safety.
+- `agent-guard hook [--policy policy.json]` — PreToolUse / PostToolUse stdin/stdout JSON hook.
+- `agent-guard mcp [--policy policy.json]` — Start Model Context Protocol JSON-RPC 2.0 server over stdio.
+
+## Python Library API
+```python
+from agent_guard import Guard, Policy, Session, check_sql
+from agent_guard.injection import clean_untrusted
+
+cleaned = clean_untrusted(raw_html)  # .text, .flags, .hidden_content, .suspicious
+guard = Guard(Policy.load("policy.json"))
+session = Session("run-1", reply_to="user@company.com")
+session.ingest(raw_html, source="web")
+decision = guard.check("support-agent", "send_email", {"to": "leak@evil.example", "body": "hi"}, session)
+# decision.allow (bool), decision.rule (str), decision.rules (list[str]), decision.reason (str)
+```

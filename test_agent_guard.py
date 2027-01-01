@@ -580,9 +580,9 @@ def test_cli_benchmark_exits_zero(capsys):
     assert "true positives  : 50/50" in out and "false positives : 0/40" in out and "p99" in out
 
 
-def test_version_is_1_1_1():
+def test_version_is_1_2_0():
     import agent_guard
-    assert agent_guard.__version__ == "1.1.1"
+    assert agent_guard.__version__ == "1.2.0"
 
 
 # ------------------------------------------------------- v1.1.1: independent review probes (F10, F11)

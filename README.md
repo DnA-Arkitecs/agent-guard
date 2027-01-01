@@ -3,9 +3,36 @@
 [![CI](https://github.com/DnA-Arkitecs/agent-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/DnA-Arkitecs/agent-guard/actions/workflows/ci.yml)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-334155)
 ![Zero Runtime Deps](https://img.shields.io/badge/runtime%20deps-0-14532D)
+![MCP Server](https://img.shields.io/badge/MCP-stdio%20server-14532D)
 ![License: MIT](https://img.shields.io/badge/license-MIT-334155)
 
-**Deterministic pre-execution security firewall for autonomous AI agents.**
+**Deterministic pre-execution security firewall and MCP server for autonomous AI agents.**
+
+![agent-guard terminal benchmark](assets/demo.svg)
+
+### Run in 3 Seconds (Zero Clone Required)
+
+```bash
+# Run the 90-call red-team benchmark instantaneously via uvx:
+uvx --from git+https://github.com/DnA-Arkitecs/agent-guard agent-guard --benchmark
+
+# Or install directly with pip:
+pip install git+https://github.com/DnA-Arkitecs/agent-guard.git
+```
+
+### Add to Cursor, Claude Desktop, or Claude Code (`MCP` Server)
+
+```json
+{
+  "mcpServers": {
+    "agent-guard": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/DnA-Arkitecs/agent-guard", "agent-guard", "mcp"]
+    }
+  }
+}
+```
+Exposes `guard_check_tool_call`, `guard_scan_untrusted_text` (strips hidden `display:none`/`font-size:0` CSS, zero-width Unicode, and AI canary traps), `guard_check_sql`, and `guard_get_demo_policy`. AI agents reading this repo can ingest [`llms.txt`](llms.txt) directly.
 
 Prompts can be argued with. Code cannot. `agent-guard` sits in front of an agent's tool calls as a
 `PreToolUse` hook and enforces its limits in plain Python, so a hostile web page, e-mail or file cannot talk its

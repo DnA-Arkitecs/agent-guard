@@ -10,6 +10,7 @@ from . import __version__
 from .benchmark import render_benchmark, run_benchmark
 from .guard import Guard
 from .hook import run_hook
+from .mcp_server import serve_stdio
 from .injection import clean_untrusted
 from .policy import Policy
 from .replay import DEMO_POLICY, render, run_replay
@@ -25,6 +26,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(prog="agent_guard", description="Deterministic pre-execution firewall for AI agents.")
     ap.add_argument("--version", action="version", version=__version__)
     ap.add_argument("--demo", action="store_true", help="replay benign + 20 hostile payloads through the guard")
+    ap.add_argument("--mcp", action="store_true", help="run Model Context Protocol (MCP) JSON-RPC server on stdio")
     ap.add_argument("--benchmark", action="store_true",
                     help="red-team suite: 50 hostile calls over 6 vectors + 40 benign, p50/p95/p99 latency")
     ap.add_argument("--rounds", type=int, default=200, help="replay rounds for --benchmark (default 200)")
@@ -52,8 +54,12 @@ def main(argv: Optional[List[str]] = None) -> int:
     q.add_argument("--mode", default="scoped_write", choices=["scoped_write", "read_only", "deny"])
 
     sub.add_parser("policy", help="print the built-in demo policy as JSON (a starting point for your own)")
+    m = sub.add_parser("mcp", help="run Model Context Protocol (MCP) JSON-RPC 2.0 server over stdio")
+    m.add_argument("--policy", help="optional path to policy.json")
 
     args = ap.parse_args(argv)
+    if args.mcp or args.cmd == 'mcp':
+        return serve_stdio(getattr(args, 'policy', None))
     if args.benchmark:
         report = run_benchmark(args.rounds)
         if args.json:
