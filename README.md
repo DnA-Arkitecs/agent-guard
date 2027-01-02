@@ -8,6 +8,8 @@
 
 **Deterministic pre-execution security firewall and MCP server for autonomous AI agents.**
 
+**Interactive Browser Playground (zero install):** https://dna-arkitecs.github.io/agent-guard/
+
 ![agent-guard terminal benchmark](assets/demo.svg)
 
 ### Run in 3 Seconds (Zero Clone Required)
